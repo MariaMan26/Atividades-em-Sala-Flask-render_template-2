@@ -1,33 +1,7 @@
 const Email_correto = "teste@gmail.com"
 const Senha_correta = "Teste*123"
 
-function fazer_login() {
-    const email = document.getElementById("email").value.trim()
-    const senha = document.getElementById("password").value.trim()
-    const mensagem = document.getElementById("mensagem")
 
-// Limpa mensagens anteriores
-mensagem.innerText = ""
-mensagem.classList.remove("shake"); // Remove o efeito anterior
-mensagem.style.color = "red";
-aplicarEfeitoTremer(mensagem)
-
-if (!email || !senha) {
-    mensagem.textContent = "Por favor, preencha todos os campos.";
-    return;
-}
-
-    if (email === Email_correto && senha === Senha_correta) {
-    // Redirecionar para a página inicial
-    setTimeout(() => {
-        window.location.href = "\homepage"
-    },)
-    } else {
-    mensagem.style.color = "red"
-    mensagem.innerText = "E-mail ou senha incorretos."
-    aplicarEfeitoTremer(mensagem)
-    }
-}
 function aplicarEfeitoTremer(elemento) {
 elemento.classList.add("shake");
 // Remove a classe após a animação para poder reutilizar depois

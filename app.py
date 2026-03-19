@@ -6,9 +6,20 @@ app = Flask(__name__)
 def home():
     return redirect(url_for("login"))
     
-@app.route("/login")
+@app.route("/login", methods=["GET", "POST"])
 def login():
-    return render_template("loginhtml.html")
+    if request.method == "GET":
+        return render_template("loginhtml.html")
+
+    elif request.method == "POST":
+        email = request.form['email']
+        password = request.form['password']
+
+        # Simulação de validação
+        if email == 'teste@gmail.com' and password == 'Teste*123':
+            return redirect(url_for('homepage'))
+        else:
+            return render_template("loginhtml.html", erro="E-mail ou senha incorretos.")
 
 @app.route("/cadastro")
 def cadastro():
